@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:5000
+
+### ── PROMOCIONES ──────────────────────────────────────────────────────────────
+
+### Listar todas las promociones
+GET {{baseUrl}}/api/promociones
+
+### Filtrar por provincia
+GET {{baseUrl}}/api/promociones?provincia=Madrid
+
+### Filtrar por localidad y precio máximo
+GET {{baseUrl}}/api/promociones?localidad=Sevilla&precioMaxDesde=250000
+
+### Obtener una promoción por id (reemplazar el Guid)
+# @name getPromo
+GET {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000
+
+### Crear una promoción
+# @name createPromo
+POST {{baseUrl}}/api/promociones
+Content-Type: application/json
+
+{
+  "nombre": "Residencial Boadilla",
+  "descripcion": "Nueva promoción en Boadilla del Monte con zonas verdes.",
+  "localidad": "Boadilla del Monte",
+  "provincia": "Madrid",
+  "codigoPostal": "28660",
+  "fechaEntrega": "2028-03-31",
+  "precioDesde": 420000
+}
+
+### Actualizar una promoción (reemplazar el Guid)
+PUT {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "precioDesde": 430000,
+  "estado": "Agotada"
+}
+
+### Eliminar una promoción (reemplazar el Guid)
+DELETE {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000
+
+
+### ── PISOS ─────────────────────────────────────────────────────────────────────
+
+### Listar pisos de una promoción (reemplazar el Guid)
+GET {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000/pisos
+
+### Filtrar pisos disponibles con 3+ dormitorios
+GET {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000/pisos?estado=Disponible&dormitoriosMin=3
+
+### Obtener un piso concreto (reemplazar ambos Guids)
+GET {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000/pisos/00000000-0000-0000-0000-000000000000
+
+### Añadir un piso a una promoción (reemplazar el Guid de promocion)
+POST {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000/pisos
+Content-Type: application/json
+
+{
+  "referencia": "4A",
+  "planta": 4,
+  "puerta": "A",
+  "dormitorios": 3,
+  "banos": 2,
+  "superficieUtil": 88.5,
+  "superficieConstruida": 102.0,
+  "precio": 395000,
+  "orientacion": "Sur"
+}
+
+### Cambiar estado de un piso (reemplazar ambos Guids)
+PATCH {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000/pisos/00000000-0000-0000-0000-000000000000/estado
+Content-Type: application/json
+
+{
+  "estado": "Reservado"
+}
+
+### Eliminar un piso (reemplazar ambos Guids)
+DELETE {{baseUrl}}/api/promociones/00000000-0000-0000-0000-000000000000/pisos/00000000-0000-0000-0000-000000000000

@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "azure-sql-promociones": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@azure/mcp@latest", "server", "start"],
+      "env": {
+        "AZURE_SUBSCRIPTION_ID": "7bb300cb-b53a-4567-bc04-0df86cd70886",
+        "AZURE_RESOURCE_GROUP": "metrovacesa-demo",
+        "AZURE_SQL_SERVER": "metrovacesa-sql-server",
+        "AZURE_SQL_DATABASE": "promociones-db"
+      }
+    }
+  }
+}
